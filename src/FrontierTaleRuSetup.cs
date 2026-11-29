@@ -8,8 +8,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Globalization;
 using System.IO;
-using System.IO.Compression;
-using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -87,7 +85,6 @@ namespace FrontierTaleRuSetup
         [STAThread]
         private static int Main(string[] args)
         {
-            ConfigureTls();
             string appBaseDir = SafeTrimTrailingSlash(AppDomain.CurrentDomain.BaseDirectory);
 
             CliArguments cli;
@@ -142,12 +139,12 @@ namespace FrontierTaleRuSetup
             PayloadData payload;
             try
             {
-                payload = PayloadLoader.LoadEmbeddedPayload();
+                payload = PayloadLoader.LoadFromDisk(appBaseDir);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Не удалось загрузить встроенные ресурсы русификатора:\n" + ex.Message,
+                    ex.Message,
                     "Frontier Tale - Ошибка",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -166,14 +163,13 @@ namespace FrontierTaleRuSetup
 
             try
             {
-                PayloadData payload = PayloadLoader.LoadEmbeddedPayload();
-
                 if (cli.Mode == CliMode.Status)
                 {
-                    return InstallerService.RunStatusCli(payload, appBaseDir, cli.ExplicitGameDir, cli.ExplicitSteamDir);
+                    return InstallerService.RunStatusCli(appBaseDir, cli.ExplicitGameDir, cli.ExplicitSteamDir);
                 }
                 if (cli.Mode == CliMode.Install)
                 {
+                    PayloadData payload = PayloadLoader.LoadFromDisk(appBaseDir);
                     string steamDir = SteamLocator.DetectSteamDirectory(cli.ExplicitSteamDir, cli.ExplicitGameDir);
                     string gameDir = SteamLocator.ResolveRequiredGameDirectory(cli.ExplicitGameDir, steamDir, appBaseDir);
                     if (string.IsNullOrEmpty(steamDir))
@@ -205,19 +201,6 @@ namespace FrontierTaleRuSetup
             {
                 Console.Error.WriteLine("ОШИБКА: " + ex.Message);
                 return 1;
-            }
-        }
-
-        public static void ConfigureTls()
-        {
-            try
-            {
-                ServicePointManager.DefaultConnectionLimit = 16;
-                ServicePointManager.Expect100Continue = false;
-                ServicePointManager.SecurityProtocol |= (SecurityProtocolType)768 | (SecurityProtocolType)3072;
-            }
-            catch
-            {
             }
         }
 
@@ -442,42 +425,37 @@ namespace FrontierTaleRuSetup
 
     internal static class PayloadLoader
     {
-        private const string EmbeddedResourceName = "ft_ru_payload.gz";
+        public const string PayloadDirName = "payload";
+        public const string PayloadFileName = "ft_ru_payload.json";
 
-        public static PayloadData LoadEmbeddedPayload()
+        public static string GetPayloadPath(string appBaseDir)
         {
-            Assembly asm = Assembly.GetExecutingAssembly();
-            Stream resStream = asm.GetManifestResourceStream(EmbeddedResourceName);
-            if (resStream == null)
-            {
-                string[] names = asm.GetManifestResourceNames();
-                for (int i = 0; i < names.Length; i++)
-                {
-                    if (names[i].EndsWith("ru_payload.gz", StringComparison.OrdinalIgnoreCase))
-                    {
-                        resStream = asm.GetManifestResourceStream(names[i]);
-                        break;
-                    }
-                }
-            }
-            if (resStream == null)
-            {
-                throw new InvalidDataException("Встроенный ресурс ft_ru_payload.gz не найден в исполняемом файле.");
-            }
-
-            using (resStream)
-            {
-                return LoadFromGzipStream(resStream);
-            }
+            string root = string.IsNullOrWhiteSpace(appBaseDir)
+                ? Program.SafeTrimTrailingSlash(AppDomain.CurrentDomain.BaseDirectory)
+                : Program.SafeTrimTrailingSlash(appBaseDir);
+            return Path.Combine(Path.Combine(root, PayloadDirName), PayloadFileName);
         }
 
-        public static PayloadData LoadFromGzipStream(Stream gzStream)
+        public static PayloadData LoadFromDisk(string appBaseDir)
         {
-            string jsonText;
-            using (GZipStream gz = new GZipStream(gzStream, CompressionMode.Decompress))
-            using (StreamReader reader = new StreamReader(gz, Encoding.UTF8))
+            string payloadPath = GetPayloadPath(appBaseDir);
+            if (!File.Exists(payloadPath))
             {
-                jsonText = reader.ReadToEnd();
+                throw new FileNotFoundException(
+                    "Не найден файл перевода payload\\ft_ru_payload.json.\n"
+                    + "Распакуйте архив целиком вместе с папкой payload/ и запустите установщик снова.",
+                    payloadPath);
+            }
+
+            string jsonText = File.ReadAllText(payloadPath, Encoding.UTF8);
+            return ParsePayloadJson(jsonText);
+        }
+
+        public static PayloadData ParsePayloadJson(string jsonText)
+        {
+            if (!string.IsNullOrEmpty(jsonText) && jsonText[0] == '\uFEFF')
+            {
+                jsonText = jsonText.Substring(1);
             }
 
             JavaScriptSerializer serializer = new JavaScriptSerializer();
@@ -487,13 +465,17 @@ namespace FrontierTaleRuSetup
             IDictionary<string, object> root = serializer.DeserializeObject(jsonText) as IDictionary<string, object>;
             if (root == null)
             {
-                throw new InvalidDataException("Некорректный JSON внутри ft_ru_payload.gz.");
+                throw new InvalidDataException("Некорректный JSON в файле payload\\ft_ru_payload.json.");
             }
 
             PayloadData data = new PayloadData();
-            data.Version = GetString(root, "version", "1.0.0");
+            data.Version = GetString(root, "version", "1.5.0");
             data.AppId = GetInt(root, "app_id", Program.TargetAppId);
             data.Lang = ParseLangMap(root);
+            if (data.Lang.Count == 0)
+            {
+                throw new InvalidDataException("В файле payload\\ft_ru_payload.json отсутствует словарь перевода.");
+            }
             return data;
         }
 
@@ -808,13 +790,17 @@ namespace FrontierTaleRuSetup
 
         private static void AddLibraryCandidates(List<string> candidates, string libraryRoot)
         {
-            if (string.IsNullOrWhiteSpace(libraryRoot))
+            if (string.IsNullOrWhiteSpace(libraryRoot) || !SafeDirectoryExists(libraryRoot))
             {
                 return;
             }
             try
             {
                 string steamapps = Path.Combine(libraryRoot, "steamapps");
+                if (!SafeDirectoryExists(steamapps))
+                {
+                    return;
+                }
                 string manifestPath = Path.Combine(steamapps, "appmanifest_4829780.acf");
                 if (SafeFileExists(manifestPath))
                 {
@@ -968,13 +954,19 @@ namespace FrontierTaleRuSetup
                 DriveInfo[] drives = DriveInfo.GetDrives();
                 for (int i = 0; i < drives.Length; i++)
                 {
-                    DriveInfo d = drives[i];
-                    if ((d.DriveType == DriveType.Fixed || d.DriveType == DriveType.Removable) && d.IsReady)
+                    try
                     {
-                        if (added.Add(d.Name))
+                        DriveInfo d = drives[i];
+                        if ((d.DriveType == DriveType.Fixed || d.DriveType == DriveType.Removable) && d.IsReady)
                         {
-                            roots.Add(d.Name);
+                            if (added.Add(d.Name))
+                            {
+                                roots.Add(d.Name);
+                            }
                         }
+                    }
+                    catch
+                    {
                     }
                 }
             }
@@ -1699,7 +1691,7 @@ namespace FrontierTaleRuSetup
 
     internal static class InstallerService
     {
-        public static int RunStatusCli(PayloadData payload, string appBaseDir, string explicitGameDir, string explicitSteamDir)
+        public static int RunStatusCli(string appBaseDir, string explicitGameDir, string explicitSteamDir)
         {
             string steamDir = SteamLocator.DetectSteamDirectory(explicitSteamDir, explicitGameDir);
             string gameDir = !string.IsNullOrWhiteSpace(explicitGameDir)

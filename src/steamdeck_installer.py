@@ -24,6 +24,7 @@ GAME_EXE_NAME = "FrontierTale.exe"
 EN_JSON_REL = "FrontierTale_Data/StreamingAssets/Localization/en_US.json"
 SCHEMA_FILE_NAME = "UserGameStatsSchema_4829780.bin"
 SETUP_EXE_NAME = "FrontierTale-RU-Setup.exe"
+PAYLOAD_JSON_REL = "payload/ft_ru_payload.json"
 BACKUP_DIR_NAME = "ru_backup_orig"
 MANIFEST_FILE_NAME = "backup_manifest.json"
 
@@ -70,14 +71,49 @@ def extract_payload_from_bytes(raw: bytes) -> PayloadBundle:
         pos = idx + 1
 
 
+def _try_parse_json_bytes(raw: bytes) -> PayloadBundle | None:
+    stripped = raw.lstrip(b"\xef\xbb\xbf \t\r\n")
+    if not stripped.startswith(b"{"):
+        return None
+    try:
+        obj = json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, ValueError):
+        return None
+    return _parse_bundle_dict(obj) if isinstance(obj, dict) else None
+
+
+def _load_payload_bytes(raw: bytes) -> PayloadBundle:
+    bundle = _try_parse_json_bytes(raw)
+    if bundle is not None:
+        return bundle
+    return extract_payload_from_bytes(raw)
+
+
+def _payload_candidates(base: Path) -> tuple[Path, ...]:
+    return (
+        base / PAYLOAD_JSON_REL,
+        base / "ft_ru_payload.json",
+        base / "ft_ru_payload.gz",
+        base / SETUP_EXE_NAME,
+        base.parent / "build" / "ft_ru_payload.gz",
+    )
+
+
 def load_payload(script_path: Path, explicit_payload: Path | None = None) -> PayloadBundle:
     if explicit_payload is not None:
-        return extract_payload_from_bytes(explicit_payload.read_bytes())
+        return _load_payload_bytes(explicit_payload.read_bytes())
     base = script_path if script_path.is_dir() else script_path.resolve().parent
-    for cand in (base / SETUP_EXE_NAME, base / "ft_ru_payload.gz", base.parent / "build" / "ft_ru_payload.gz"):
-        if cand.is_file():
-            return extract_payload_from_bytes(cand.read_bytes())
-    raise FileNotFoundError(f"Положите {SETUP_EXE_NAME} рядом со скриптом и повторите запуск.")
+    for cand in _payload_candidates(base):
+        if not cand.is_file():
+            continue
+        try:
+            return _load_payload_bytes(cand.read_bytes())
+        except ValueError:
+            if cand.name != SETUP_EXE_NAME:
+                raise
+    raise FileNotFoundError(
+        "Не найден файл payload/ft_ru_payload.json. Распакуйте архив целиком вместе с папкой payload/ и повторите запуск."
+    )
 
 
 def is_valid_game_dir(path: Path | None) -> bool:
