@@ -1,17 +1,24 @@
 # Frontier Tale - Русификатор
 
-Сюжетные диалоги, предметы, рецепты, задания, экран модов, редактор карт и подписи мини-карты (`v1.5`, патч `2.2.1`, сборка Steam `26968919`, 7 401 строка, Windows и Steam Deck).
+Сюжетные диалоги, предметы, рецепты, задания, экран модов, редактор карт и подписи мини-карты (`v1.6`, патч `2.2.1`, сборка Steam `26968919`, 7 401 строка, Windows и Steam Deck, без `.exe`).
 
 ## Скачать
-**[Скачать русификатор v1.5 (ZIP)](https://github.com/neoru-droid/frontier-tale-ru/releases/download/v1.5.0/FrontierTale-RU-v1.5.zip)** · [Все версии](https://github.com/neoru-droid/frontier-tale-ru/releases) · [Как установить](#установка) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3840837132)
+**[Скачать русификатор v1.6 (FrontierTale-RU-v1.6.zip)](https://github.com/neoru-droid/frontier-tale-ru/releases/download/v1.6.0/FrontierTale-RU-v1.6.zip)** · [Все версии](https://github.com/neoru-droid/frontier-tale-ru/releases) · [Как установить](#установка-windows-0-exe) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3840837132)
+
+- **VirusTotal (`FrontierTale-RU-v1.6.zip`):** [0/58](https://www.virustotal.com/gui/file/33d4a69dedf4fcd32157bab7283e6fa63583265f94ed110230e32f7ecfd0869c) (`SHA-256: 33d4a69dedf4fcd32157bab7283e6fa63583265f94ed110230e32f7ecfd0869c`)
 
 ![Frontier Tale - Русификатор](docs/screenshots/cover_wide.png)
 
-## Установка
-1. **Windows (графический установщик):** закройте игру, распакуйте архив целиком вместе с папкой `payload/` и запустите `FrontierTale-RU-Setup.exe` -> **«Установить русификатор»** (в настройках игры оставьте язык **English**; при окне SmartScreen: «Подробнее» -> «Выполнить в любом случае»).
-2. **Windows без `.exe` (`install-manual.bat`):** распакуйте весь архив целиком и запустите `install-manual.bat` (`install-manual.bat` и `install-manual.ps1` полностью открыты и читаются в Блокноте). Для отката выберите пункт `2` или выполните `install-manual.bat --uninstall`.
-3. **Steam Deck / Linux:** распакуйте архив целиком (вместе с папкой `payload/`) и выполните `sh install-steamdeck.sh`.
-4. **Откат:** кнопка **«Вернуть оригинал»** в установщике. После обновлений игры запустите установку повторно.
+## Установка (Windows, 0 .exe)
+1. Закройте игру, распакуйте архив `FrontierTale-RU-v1.6.zip` целиком в отдельную папку (вместе с папкой `payload/`).
+2. Запустите `FrontierTale-RU-Install.bat`, проверьте папку с игрой в окне установщика и нажмите **«Установить русификатор»** (в настройках игры оставьте язык **English**).
+3. Для удаления нажмите **«Вернуть оригинал»** в том же установщике. После обновлений игры запустите установку повторно.
+
+## Установка (Steam Deck / Linux)
+1. Распакуйте архив целиком (вместе с папкой `payload/`) и выполните в терминале:
+   ```bash
+   chmod +x install-steamdeck.sh && ./install-steamdeck.sh
+   ```
 
 После установки папка игры выглядит так:
 
@@ -35,7 +42,8 @@ FrontierTale/
 </details>
 
 ## Обновления
-- **[v1.5](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.5.0)** - патч `2.2.1` (`26968919`): 366 новых строк редактора карт (тайлы, наборы ресурсов, спавнеры, задания на картах, тест карты, облёт и экспорт видео); тонкий установщик с открытой папкой `payload/` и ручной скрипт `install-manual.bat` без запуска `.exe`.
+- **[v1.6](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.6.0)** - переход на открытый WPF-установщик без `.exe` (`FrontierTale-RU-Install.bat`), формат `payload/manifest.json` и обновлённый `install-steamdeck.sh`.
+- **[v1.5](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.5.0)** - патч `2.2.1` (`26968919`): 366 новых строк редактора карт (тайлы, наборы ресурсов, спавнеры, задания на картах, тест карты, облёт и экспорт видео).
 - **[v1.4](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.4.0)** - патч `2.2.0` (`26889260`): 9 новых строк Мастерской Steam и управления (геймпад/мышь), кнопка «Новости», подсказка переноса.
 - **[v1.3](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.3.0)** - патч `2.1.7` (`26862122`): экран модов и Мастерской Steam, описания построек и станков.
 - **[v1.2](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.2.0)** - патч `2.1.5`: мини-карта, жилища и восстановление ресурсов.
