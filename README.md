@@ -1,9 +1,9 @@
 # Frontier Tale - Русификатор
 
-Сюжетные диалоги, предметы, рецепты, задания, экран модов, редактор карт и подписи мини-карты (`v1.6`, патч `2.2.1`, сборка Steam `26968919`, 7 401 строка, Windows и Steam Deck, без `.exe`).
+Сюжетные диалоги, предметы, рецепты, задания, экран модов, редактор карт и подписи мини-карты (`v1.6`, патч `2.2.1`, сборка Steam `26968919`, Windows и Steam Deck).
 
 ## Скачать
-**[Скачать русификатор v1.6 (FrontierTale-RU-v1.6.zip)](https://github.com/neoru-droid/frontier-tale-ru/releases/download/v1.6.0/FrontierTale-RU-v1.6.zip)** · [Все версии](https://github.com/neoru-droid/frontier-tale-ru/releases) · [Как установить](#установка-windows-0-exe) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3840837132)
+**[Скачать русификатор v1.6 (FrontierTale-RU-v1.6.zip)](https://github.com/neoru-droid/frontier-tale-ru/releases/download/v1.6.0/FrontierTale-RU-v1.6.zip)** · [Все версии](https://github.com/neoru-droid/frontier-tale-ru/releases) · [Как установить](#установка) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3840837132)
 
 - **VirusTotal (`FrontierTale-RU-v1.6.zip`):** [0/58](https://www.virustotal.com/gui/file/33d4a69dedf4fcd32157bab7283e6fa63583265f94ed110230e32f7ecfd0869c) (`SHA-256: 33d4a69dedf4fcd32157bab7283e6fa63583265f94ed110230e32f7ecfd0869c`)
 
@@ -43,8 +43,8 @@ FrontierTale/
 
 ## Обновления
 - **[v1.6](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.6.0)** - переход на открытый WPF-установщик без `.exe` (`FrontierTale-RU-Install.bat`), формат `payload/manifest.json` и обновлённый `install-steamdeck.sh`.
-- **[v1.5](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.5.0)** - патч `2.2.1` (`26968919`): 366 новых строк редактора карт (тайлы, наборы ресурсов, спавнеры, задания на картах, тест карты, облёт и экспорт видео).
-- **[v1.4](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.4.0)** - патч `2.2.0` (`26889260`): 9 новых строк Мастерской Steam и управления (геймпад/мышь), кнопка «Новости», подсказка переноса.
+- **[v1.5](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.5.0)** - патч `2.2.1` (`26968919`): допереведён редактор карт (тайлы, наборы ресурсов, спавнеры, задания на картах, тест карты, облёт и экспорт видео).
+- **[v1.4](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.4.0)** - патч `2.2.0` (`26889260`): допереведены пункты Мастерской Steam и управления (геймпад/мышь), кнопка «Новости», подсказка переноса.
 - **[v1.3](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.3.0)** - патч `2.1.7` (`26862122`): экран модов и Мастерской Steam, описания построек и станков.
 - **[v1.2](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.2.0)** - патч `2.1.5`: мини-карта, жилища и восстановление ресурсов.
 - **[v1.1](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.1.0)** - адаптация под `2.1.0` и обновлённый установщик.
@@ -57,7 +57,6 @@ FrontierTale/
 ## Другие бесплатные русификаторы
 
 - [Am I Nima](https://github.com/neoru-droid/am-i-nima-ru) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3847378430)
-- [HARMA](https://github.com/neoru-droid/harma-ru) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3846639642)
 - [Rekindled: Cozy Tavern Life](https://github.com/neoru-droid/rekindled-ru)
 - [The Magus Circle](https://github.com/neoru-droid/the-magus-circle-ru)
 - [Playrooms](https://github.com/neoru-droid/playrooms-ru) · [Руководство в Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3844623165)
