@@ -32,9 +32,6 @@ $script:EnJsonRel = "FrontierTale_Data\StreamingAssets\Localization\en_US.json"
 $script:SchemaFileName = "UserGameStatsSchema_4829780.bin"
 $script:BackupFolderName = "ru_backup_orig"
 $script:ManifestFileName = "backup_manifest.json"
-$script:SiteUrl = "https://neoru-droid.github.io/?utm_source=installer&utm_medium=manual&utm_campaign=frontier_tale"
-$script:TelegramUrl = "https://t.me/neoru_droid"
-$script:BoostyUrl = "https://boosty.to/cd_tixo/posts/486ebb53-422d-4023-9da7-b1fdbc0b2a7f?utm_source=installer&utm_medium=manual&utm_campaign=frontier_tale"
 $script:Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 $script:PlaceholderRegex = [regex]'\{[^{}]+\}'
@@ -722,10 +719,6 @@ function Invoke-Install([string]$baseDir, [string]$gameDir) {
     Assert-NoLeftovers $gameDir
     Write-Host "Готово: русификатор Frontier Tale v1.5 установлен (без запуска .exe)."
     Write-Host "Резервная копия оригинала сохранена в: $backupRoot"
-    Write-Host ""
-    Write-Host "Все переводы и обновления:  $script:SiteUrl"
-    Write-Host "Фиксы под патчи Steam:      $script:TelegramUrl"
-    Write-Host "Поддержать перевод (Boosty): $script:BoostyUrl"
 }
 
 function Invoke-Uninstall([string]$gameDir, [string]$steamDir) {
