@@ -50,7 +50,9 @@ FrontierTale/
 - **[v1.1](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.1.0)** - адаптация под `2.1.0` и обновлённый установщик.
 - **[v1.0](https://github.com/neoru-droid/frontier-tale-ru/releases/tag/v1.0.0)** - первый выпуск для Windows и Steam Deck.
 
-Перевод сделан с помощью нейросети и проверен в игре. Найдёте опечатку или косяк - пишите в [Issues](https://github.com/neoru-droid/frontier-tale-ru/issues).
+## Обратная связь
+
+Перевод сделан нейросетью и проверен в игре. Если нашли опечатку, неточный термин или обрезание строки, скиньте скриншот в комментариях под [открытым постом перевода на Boosty](https://boosty.to/cd_tixo/posts/486ebb53-422d-4023-9da7-b1fdbc0b2a7f?utm_source=github&utm_medium=readme_feedback&utm_campaign=frontier-tale) (без регистрации на GitHub) или откройте [Issue на GitHub](https://github.com/neoru-droid/frontier-tale-ru/issues/new), поправлю.
 
 [Релизы](https://github.com/neoru-droid/frontier-tale-ru/releases) · [MIT](LICENSE) · Автор: `neoru-droid`
 
